@@ -264,7 +264,7 @@ export default function Home() {
             {t("cta.subtitle", "Secure Entry")}
           </span>
           <h2 className="font-serif-classic text-3xl md:text-5xl tracking-wide font-normal text-primary">
-            {t("cta.title", "Access Our Private")} <span className="text-accent italic">{t("cta.titleHighlight", "Off-Market")}</span> Catalog
+            {t("cta.title", "Access Our Private")} <span className="text-accent italic">{t("cta.titleHighlight", "Off-Market")}</span>{t("cta.titleSuffix", " Catalog")}
           </h2>
           <p className="font-sans-modern text-base text-muted-foreground font-semibold max-w-xl mx-auto">
             {t("cta.description", "The most prestigious properties in Paris, the French Riviera, and Luxembourg are never listed publicly. Connect with our private advisors to discuss your investment objectives under absolute confidentiality.")}

@@ -21,7 +21,22 @@
     "sections.use.item3": "Where we need to comply with a legal obligation.",
     "sections.use.item4": "Where you have given us explicit consent to process your data (e.g., when signing up for our newsletter).",
     "sections.contact.title": "4. Contact Us",
-    "sections.contact.p1": "If you have any questions about this privacy policy or our privacy practices, please contact us via our secure email image:"
+    "sections.contact.p1": "If you have any questions about this privacy policy or our privacy practices, please contact us via our secure email image:",
+    "sections.security.title": "4. Data Security",
+    "sections.security.p1": "We have put in place appropriate security measures to prevent your personal data from being accidentally lost, used or accessed in an unauthorized way, altered or disclosed. In addition, we limit access to your personal data to those employees, agents, contractors and other third parties who have a business need to know.",
+    "sections.rights.title": "5. Your Legal Rights",
+    "sections.rights.p1": "Under certain circumstances, you have rights under data protection laws in relation to your personal data, including the right to:",
+    "sections.rights.item1": "Request access to your personal data.",
+    "sections.rights.item2": "Request correction of your personal data.",
+    "sections.rights.item3": "Request erasure of your personal data.",
+    "sections.rights.item4": "Object to processing of your personal data.",
+    "sections.rights.item5": "Request restriction of processing your personal data.",
+    "sections.rights.item6": "Request transfer of your personal data.",
+    "sections.rights.item7": "Withdraw consent at any time.",
+    "sections.contact.emailLabel": "Email",
+    "sections.contact.parisLabel": "Paris Address",
+    "sections.contact.luxLabel": "Luxembourg Address",
+    "sections.contact.byAppointment": "By Appointment Only"
   },
   "fr": {
     "seo.title": "Politique de Confidentialité - Acropolis Real Estate",
@@ -45,6 +60,21 @@
     "sections.use.item3": "Lorsque nous devons nous conformer à une obligation légale.",
     "sections.use.item4": "Lorsque vous nous avez donné votre consentement explicite pour traiter vos données (par exemple, lors de l'inscription à notre newsletter).",
     "sections.contact.title": "4. Contactez-nous",
-    "sections.contact.p1": "Si vous avez des questions concernant cette politique de confidentialité ou nos pratiques en matière de confidentialité, veuillez nous contacter via notre image d'e-mail sécurisée :"
+    "sections.contact.p1": "Si vous avez des questions concernant cette politique de confidentialité ou nos pratiques en matière de confidentialité, veuillez nous contacter via notre image d'e-mail sécurisée :",
+    "sections.security.title": "4. Sécurité des données",
+    "sections.security.p1": "Nous avons mis en place des mesures de sécurité appropriées pour empêcher que vos données personnelles ne soient accidentellement perdues, utilisées ou consultées de manière non autorisée, modifiées ou divulguées. En outre, nous limitons l'accès à vos données personnelles aux employés, agents, sous-traitants et autres tiers qui ont besoin d'en connaître dans le cadre de leur activité.",
+    "sections.rights.title": "5. Vos droits",
+    "sections.rights.p1": "Dans certaines circonstances, vous disposez de droits au titre de la législation sur la protection des données à l'égard de vos données personnelles, notamment le droit de :",
+    "sections.rights.item1": "Demander l'accès à vos données personnelles.",
+    "sections.rights.item2": "Demander la rectification de vos données personnelles.",
+    "sections.rights.item3": "Demander l'effacement de vos données personnelles.",
+    "sections.rights.item4": "Vous opposer au traitement de vos données personnelles.",
+    "sections.rights.item5": "Demander la limitation du traitement de vos données personnelles.",
+    "sections.rights.item6": "Demander la portabilité de vos données personnelles.",
+    "sections.rights.item7": "Retirer votre consentement à tout moment.",
+    "sections.contact.emailLabel": "E-mail",
+    "sections.contact.parisLabel": "Adresse à Paris",
+    "sections.contact.luxLabel": "Adresse au Luxembourg",
+    "sections.contact.byAppointment": "Sur rendez-vous uniquement"
   }
 }

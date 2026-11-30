@@ -20,7 +20,22 @@
     "sections.credentials.insurance": "Professional Indemnity Insurance: Covered by a comprehensive professional liability insurance policy with Allianz IARD, protecting our clients against professional errors, omissions, and negligence up to €1,500,000 per claim.",
     "sections.credentials.guarantee": "Financial Guarantee: We do not hold any client funds, deposits, or escrow payments. All financial transactions, reservation deposits, and final balances are securely processed directly through registered public notaries (notaires) in France or designated bank escrows in Luxembourg and Greece.",
     "sections.contact.title": "3. Regulatory Contact",
-    "sections.contact.p1": "For any inquiries regarding our compliance policies, data protection practices, or KYC verification procedures, please contact our Compliance Officer via our secure email image:"
+    "sections.contact.p1": "For any inquiries regarding our compliance policies, data protection practices, or KYC verification procedures, please contact our Compliance Officer via our secure email image:",
+    "sections.mediation.locatedAt": "located at",
+    "sections.mediation.country": "France",
+    "sections.mediation.websiteLabel": "Website",
+    "sections.contact.emailLabel": "Email",
+    "sections.contact.parisLabel": "Paris Compliance Office",
+    "sections.contact.luxLabel": "Luxembourg Compliance Office",
+    "sections.contact.byAppointment": "By Appointment Only",
+    "sections.fiduciary.title": "3. Fiduciary Duty & Buyer-Agent Status",
+    "sections.fiduciary.p1": "Unlike traditional listing brokers who represent the seller's interests, Acropolis Real Estate operates primarily as a buy-side advisor. This status implies a strict fiduciary duty to the buyer:",
+    "sections.fiduciary.item1": "We represent your interests exclusively throughout the entire acquisition lifecycle.",
+    "sections.fiduciary.item2": "We perform independent property evaluations, structural due diligence coordination, and aggressive price negotiations.",
+    "sections.fiduciary.item3": "We maintain complete transparency regarding our fee structures, ensuring no double-commissioning or undisclosed conflicts of interest.",
+    "sections.mediation.title": "4. Consumer Protection & Dispute Resolution",
+    "sections.mediation.p1": "We are committed to delivering the highest standard of professional conduct. In the event of a dispute that cannot be resolved directly with our client relations team, consumers have the right to access an independent mediator:",
+    "sections.mediation.service": "Mediation Service"
   },
   "fr": {
     "seo.title": "Divulgations Réglementaires - Acropolis Real Estate",
@@ -43,6 +58,21 @@
     "sections.credentials.insurance": "Assurance Responsabilité Civile Professionnelle : Couverte par une police d'assurance responsabilité civile professionnelle complète auprès d'Allianz IARD, protégeant nos clients contre les erreurs professionnelles, omissions et négligences jusqu'à 1 500 000 € par sinistre.",
     "sections.credentials.guarantee": "Garantie financière : Nous ne détenons aucun fonds de clients, dépôts ou paiements séquestres. Toutes les transactions financières, dépôts de réservation et soldes finaux sont traités en toute sécurité directement par des notaires publics enregistrés en France ou des comptes séquestres bancaires désignés au Luxembourg et en Grèce.",
     "sections.contact.title": "3. Contact Réglementaire",
-    "sections.contact.p1": "Pour toute demande concernant nos politiques de conformité, nos pratiques de protection des données ou nos procédures de vérification KYC, veuillez contacter notre responsable de la conformité via notre image d'e-mail sécurisée :"
+    "sections.contact.p1": "Pour toute demande concernant nos politiques de conformité, nos pratiques de protection des données ou nos procédures de vérification KYC, veuillez contacter notre responsable de la conformité via notre image d'e-mail sécurisée :",
+    "sections.mediation.locatedAt": "située au",
+    "sections.mediation.country": "France",
+    "sections.mediation.websiteLabel": "Site internet",
+    "sections.contact.emailLabel": "E-mail",
+    "sections.contact.parisLabel": "Bureau de conformité de Paris",
+    "sections.contact.luxLabel": "Bureau de conformité du Luxembourg",
+    "sections.contact.byAppointment": "Sur rendez-vous uniquement",
+    "sections.fiduciary.title": "3. Devoir fiduciaire et statut d'agent de l'acquéreur",
+    "sections.fiduciary.p1": "Contrairement aux agences traditionnelles qui défendent les intérêts du vendeur, Acropolis Real Estate intervient principalement en tant que conseiller de l'acquéreur. Ce statut implique un strict devoir fiduciaire envers l'acheteur :",
+    "sections.fiduciary.item1": "Nous représentons exclusivement vos intérêts tout au long du processus d'acquisition.",
+    "sections.fiduciary.item2": "Nous réalisons des évaluations indépendantes des biens, coordonnons les audits techniques et menons des négociations de prix déterminées.",
+    "sections.fiduciary.item3": "Nous garantissons une transparence totale sur nos honoraires, sans double commission ni conflit d'intérêts non déclaré.",
+    "sections.mediation.title": "4. Protection des consommateurs et règlement des litiges",
+    "sections.mediation.p1": "Nous nous engageons à respecter les plus hautes exigences de déontologie professionnelle. En cas de litige ne pouvant être résolu directement avec notre service clients, les consommateurs ont le droit de recourir à un médiateur indépendant :",
+    "sections.mediation.service": "Service de médiation"
   }
 }

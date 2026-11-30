@@ -24,7 +24,12 @@
     "sections.intellectual.p2": "Any reproduction, representation, modification, publication, adaptation of all or part of the elements of the website, by whatever means or process, is prohibited, except with prior written authorization.",
     "sections.liability.title": "4. Limitations of Liability",
     "sections.liability.p1": "Acropolis Real Estate acts as a publisher of the site and is responsible for the quality and truthfulness of the content it publishes.",
-    "sections.liability.p2": "Acropolis Real Estate cannot be held liable for direct or indirect damage caused to the user's equipment when accessing the website, resulting either from the use of equipment that does not meet the specified requirements, or from the appearance of a bug or incompatibility."
+    "sections.liability.p2": "Acropolis Real Estate cannot be held liable for direct or indirect damage caused to the user's equipment when accessing the website, resulting either from the use of equipment that does not meet the specified requirements, or from the appearance of a bug or incompatibility.",
+    "sections.hosting.registeredOfficeValue": "Paris, France",
+    "sections.regulations.title": "5. Professional Regulations",
+    "sections.regulations.p1": "Acropolis Real Estate is a registered real estate broker subject to professional regulations in France.",
+    "sections.regulations.cardLabel": "Professional Card",
+    "sections.regulations.cardDetails": "issued by the Chamber of Commerce and Industry (CCI Paris Île-de-France). Subject to the Hoguet Law (Loi n° 70-9 du 2 janvier 1970) regulating real estate transactions."
   },
   "fr": {
     "seo.title": "Mentions Légales - Acropolis Real Estate",
@@ -51,6 +56,11 @@
     "sections.intellectual.p2": "Toute reproduction, représentation, modification, publication, adaptation de tout ou partie des éléments du site, quel que soit le moyen ou le procédé utilisé, est interdite, sauf autorisation écrite préalable.",
     "sections.liability.title": "4. Limitations de responsabilité",
     "sections.liability.p1": "Acropolis Real Estate agit en tant qu'éditeur du site et est responsable de la qualité et de la véracité du contenu qu'il publie.",
-    "sections.liability.p2": "Acropolis Real Estate ne pourra être tenu responsable des dommages directs et indirects causés au matériel de l'utilisateur, lors de l'accès au site internet, et résultant soit de l'utilisation d'un matériel ne répondant pas aux spécifications indiquées, soit de l'apparition d'un bug ou d'une incompatibilité."
+    "sections.liability.p2": "Acropolis Real Estate ne pourra être tenu responsable des dommages directs et indirects causés au matériel de l'utilisateur, lors de l'accès au site internet, et résultant soit de l'utilisation d'un matériel ne répondant pas aux spécifications indiquées, soit de l'apparition d'un bug ou d'une incompatibilité.",
+    "sections.hosting.registeredOfficeValue": "Paris, France",
+    "sections.regulations.title": "5. Réglementation professionnelle",
+    "sections.regulations.p1": "Acropolis Real Estate est un intermédiaire immobilier enregistré, soumis à la réglementation professionnelle en vigueur en France.",
+    "sections.regulations.cardLabel": "Carte professionnelle",
+    "sections.regulations.cardDetails": "délivrée par la Chambre de commerce et d'industrie (CCI Paris Île-de-France). Soumis à la loi Hoguet (loi n° 70-9 du 2 janvier 1970) réglementant les transactions immobilières."
   }
 }

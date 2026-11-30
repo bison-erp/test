@@ -23,7 +23,7 @@ export default function ResidencyVisas() {
         <div className="absolute inset-0">
           <img
             src={IMAGES.athensAcropolis}
-            alt="Historical Athens Acropolis Parthenon"
+            alt={t("header.imageAlt", "Historical Athens Acropolis Parthenon")}
             className="w-full h-full object-cover filter brightness-90"
           />
           <div className="absolute inset-0 bg-black/25" />
@@ -91,7 +91,7 @@ export default function ResidencyVisas() {
           <div className="lg:col-span-7 relative h-[400px] overflow-hidden border border-border shadow-md">
             <img
               src={IMAGES.greeceLuxuryVilla}
-              alt="Luxury modern villa in Greece with sea view"
+              alt={t("spotlight.imageAlt", "Luxury modern villa in Greece with sea view")}
               className="w-full h-full object-cover opacity-100"
             />
           </div>
