@@ -44,5 +44,3 @@ Ces avantages ne doivent toutefois pas occulter les risques. Le taux est souvent
 ## Conclusion
 
 Lorsqu'on dispose de 100 % du montant d'un achat immobilier en cash, le crédit Lombard n'est pas une solution par défaut, mais un outil d'optimisation patrimoniale puissant. Il permet de conserver le potentiel de rendement de ses placements, d'éviter une fiscalité immédiate sur les plus-values, de préserver sa liquidité et, dans le cas d'un investissement locatif, de bénéficier de la déductibilité des intérêts. Dans un environnement où les marchés financiers offrent des rendements attractifs et où la fiscalité française pèse lourd sur les cessions, emprunter contre son patrimoine financier plutôt que d'utiliser son cash peut significativement améliorer la performance globale du patrimoine. Comme toujours en gestion de patrimoine, le montage doit être calibré avec un conseiller, en tenant compte du profil de risque, de l'horizon de détention et de la stratégie de remboursement.
-
-[

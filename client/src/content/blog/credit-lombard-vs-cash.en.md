@@ -44,5 +44,3 @@ These advantages should not obscure the risks. The rate is often variable, expos
 ## Conclusion
 
 When you have 100% of the purchase price of a property available in cash, a Lombard credit is not a default solution, but a powerful wealth-optimization tool. It allows you to preserve the return potential of your investments, avoid immediate taxation on capital gains, maintain your liquidity, and---in the case of a rental investment---benefit from the deductibility of interest. In an environment where financial markets offer attractive returns and French taxation weighs heavily on disposals, borrowing against your financial assets rather than using your cash can significantly improve the overall performance of your wealth. As always in wealth management, the arrangement must be calibrated with an adviser, taking into account your risk profile, holding horizon, and repayment strategy.
-
-[X
