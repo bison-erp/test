@@ -3,9 +3,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Route, Switch, Router as WouterRouter } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import { LanguageProvider } from "./contexts/LanguageContext";
+import { LanguageProvider, useLanguage } from "./contexts/LanguageContext";
 import type { PageKey } from "./content/registry";
-import { LANGS, localizePath } from "./content/paths";
+import { LANGS, localizePath, tr } from "./content/paths";
 
 import Home from "./pages/Home";
 import ResidentialOffices from "./pages/ResidentialOffices";
@@ -55,13 +55,19 @@ function Router() {
   );
 }
 
+/** Toast container with an accessible label in the page language. */
+function LocalizedToaster() {
+  const { language } = useLanguage();
+  return <Toaster containerAriaLabel={tr(language, { en: "Notifications", fr: "Notifications", zh: "通知" })} />;
+}
+
 function App({ ssrPath }: { ssrPath?: string } = {}) {
   return (
     <ErrorBoundary>
       <LanguageProvider initialPath={ssrPath}>
         <ThemeProvider defaultTheme="light">
           <TooltipProvider>
-            <Toaster />
+            <LocalizedToaster />
             <WouterRouter ssrPath={ssrPath}><Router /></WouterRouter>
           </TooltipProvider>
         </ThemeProvider>

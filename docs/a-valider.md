@@ -17,7 +17,7 @@ confirmés ou corrigés.
 - Capital minimum d'une société anonyme (AE) : 25 000 € ou 60 000 € selon les sources.
 
 ## Mentions légales (important)
-- Le numéro de carte professionnelle « CPI 7501 2026 000 000 123 » ressemble à un numéro fictif laissé par Manus.
+- ✅ Le numéro fictif « CPI 7501 2026 000 000 123 » (versions EN) a été remplacé par celui du document du client : CPI78012026000000007, RCS Versailles 993 827 245.
 - Le texte présente Nicolas Milonas comme « agent commercial immobilier (RSAC) », alors qu'un agent commercial travaille sous la carte d'une agence titulaire : il faut indiquer la carte et l'agence réelles.
 
 ## Pages Paris et off-market

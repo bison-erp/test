@@ -111,7 +111,7 @@ export default function Header() {
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="md:hidden transition-colors focus:outline-none p-2 text-primary"
-          aria-label="Toggle navigation menu"
+          aria-label={tr(language, { en: "Toggle navigation menu", fr: "Ouvrir ou fermer le menu", zh: "打开或关闭菜单" })}
         >
           {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>

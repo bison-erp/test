@@ -54,7 +54,7 @@ export default function HotelsResorts() {
                 </>
               ) : (
                 <>
-                  {t("strategy.title", "Acquisitions Stratégiques & Gestion ")} <span className="text-accent italic">{t("strategy.titleHighlight", "d'Actifs Hôteliers")}</span>
+                  {t("strategy.title", "Acquisitions Stratégiques & Gestion ")}{language === "zh" ? "" : " "}<span className="text-accent italic">{t("strategy.titleHighlight", "d'Actifs Hôteliers")}</span>
                 </>
               )}
             </h2>
@@ -162,7 +162,7 @@ export default function HotelsResorts() {
               </>
             ) : (
               <>
-                {t("confidentiality.title", "Confidentialité Absolue & Discrétion ")} <span className="text-accent italic">{t("confidentiality.titleHighlight", "Off-Market")}</span>
+                {t("confidentiality.title", "Confidentialité Absolue & Discrétion ")}{language === "zh" ? "" : " "}<span className="text-accent italic">{t("confidentiality.titleHighlight", "Off-Market")}</span>
               </>
             )}
           </h2>

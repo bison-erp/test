@@ -48,7 +48,7 @@ export default function ResidencyVisas() {
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
           <div className="lg:col-span-6 space-y-6">
             <h2 className="font-serif-classic text-3xl tracking-wide font-light text-primary">
-              {t("comparison.title", "Strategic Residency by")} <span className="text-accent italic">{t("comparison.titleHighlight", "Real Estate Investment")}</span>
+              {t("comparison.title", "Strategic Residency by")}{language === "zh" ? "" : " "}<span className="text-accent italic">{t("comparison.titleHighlight", "Real Estate Investment")}</span>
             </h2>
             <p className="font-sans-modern text-base text-foreground font-semibold leading-relaxed">
               {t("comparison.paragraph1", "In an increasingly complex global environment, securing alternative residency or a secondary foothold in Europe is a highly effective risk-mitigation strategy. We provide comprehensive, end-to-end guidance for global investors looking to acquire high-value real estate that simultaneously qualifies for prestigious national residency programs.")}
@@ -123,7 +123,7 @@ export default function ResidencyVisas() {
       <section className="py-24 text-center space-y-8 bg-card">
         <div className="container max-w-3xl space-y-6">
           <h2 className="font-serif-classic text-3xl md:text-4xl tracking-wide font-light text-primary">
-            {t("contact.title", "Secure Your Global")} <span className="text-accent italic">{t("contact.titleHighlight", "Mobility")}</span>
+            {t("contact.title", "Secure Your Global")}{language === "zh" ? "" : " "}<span className="text-accent italic">{t("contact.titleHighlight", "Mobility")}</span>
           </h2>
           <p className="font-sans-modern text-base text-foreground font-semibold leading-relaxed">
             {t("contact.description", "Our private immigration and real estate advisors are ready to design a tailored investment roadmap for you and your family. Connect with us today.")}

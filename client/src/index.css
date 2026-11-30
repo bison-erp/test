@@ -111,6 +111,10 @@
 :lang(zh) li {
   line-height: 1.9;
 }
+:lang(zh) h1,
+:lang(zh) h2 {
+  line-height: 1.4;
+}
 
 @layer components {
   .container {

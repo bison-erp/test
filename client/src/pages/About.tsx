@@ -48,7 +48,7 @@ export default function About() {
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
           <div className="lg:col-span-6 space-y-6">
             <h2 className="font-serif-classic text-3xl tracking-wide font-light text-primary">
-              {t("philosophy.title", "A Unique Buyer-Agent Model Built on")} <span className="text-accent italic">{t("philosophy.titleHighlight", "Absolute Trust")}</span>
+              {t("philosophy.title", "A Unique Buyer-Agent Model Built on")}{language === "zh" ? "" : " "}<span className="text-accent italic">{t("philosophy.titleHighlight", "Absolute Trust")}</span>
             </h2>
             <p className="font-sans-modern text-base text-foreground font-semibold leading-relaxed">
               {t("philosophy.paragraph1", "Founded on the principles of classic architectural heritage and modern financial sophistication, Acropolis Real Estate operates under a highly specialized buyer-agent model. Unlike traditional listing agencies, our sole fiduciary duty is to you, the buyer.")}

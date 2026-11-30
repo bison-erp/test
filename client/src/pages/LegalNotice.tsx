@@ -40,7 +40,7 @@ export default function LegalNotice() {
               <strong>{t("sections.presentation.contact", "Contact")}:</strong> <img src="/manus-storage/pasted_file_Hs1mMd_image_2cd2c6f6.png" alt={tr(language, { en: "Confidential contact email address", fr: "Adresse e-mail de contact confidentiel", zh: "保密联系邮箱地址" })} className="inline-block h-6 sm:h-7 align-middle" /> | +33 7 68 39 96 13
             </p>
             <p className="text-xs text-[#6B7280] italic leading-relaxed mt-2">
-              {t("sections.presentation.cpi", "France: Licensed under CPI No. 7501 2026 000 000 123 issued by the Chamber of Commerce and Industry (CCI Paris Île-de-France). Subject to the Hoguet Law (Loi n° 70-9 du 2 janvier 1970) regulating real estate transactions.")}
+              {t("sections.presentation.cpi", "France: the real estate commercial agent acts in the name and on behalf of the Principal, registered with the Versailles Trade and Companies Register (RCS) under no. 993 827 245, holder of the professional card “Transactions sur immeubles et fonds de commerce” issued by the Paris Île-de-France Chamber of Commerce and Industry under no. CPI78012026000000007, under a contract governed by Articles L. 134 et seq. of the French Commercial Code relating to commercial agents.")}
             </p>
           </section>
 
@@ -79,7 +79,7 @@ export default function LegalNotice() {
               {t("sections.regulations.p1", "Acropolis Real Estate is a registered real estate broker subject to professional regulations in France.")}
             </p>
             <p className="leading-relaxed">
-              <strong>{t("sections.regulations.cardLabel", "Professional Card")}:</strong> CPI No. 7501 2026 000 000 123 {t("sections.regulations.cardDetails", "issued by the Chamber of Commerce and Industry (CCI Paris Île-de-France). Subject to the Hoguet Law (Loi n° 70-9 du 2 janvier 1970) regulating real estate transactions.")}
+              <strong>{t("sections.regulations.cardLabel", "Professional Card")}:</strong> CPI78012026000000007 {t("sections.regulations.cardDetails", "issued by the Chamber of Commerce and Industry (CCI Paris Île-de-France). Subject to the Hoguet Law (Loi n° 70-9 du 2 janvier 1970) regulating real estate transactions.")}
             </p>
           </section>
         </div>

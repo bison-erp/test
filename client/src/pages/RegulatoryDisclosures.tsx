@@ -52,7 +52,7 @@ export default function RegulatoryDisclosures() {
                 {t("sections.credentials.p1", "Acropolis Real Estate operates as a fully licensed and regulated real estate agency under European jurisdictions:")}
               </p>
               <p className="leading-relaxed mb-4">
-                {t("sections.credentials.france", "France: Licensed under CPI No. 7501 2026 000 000 123 issued by the Chamber of Commerce and Industry (CCI Paris Île-de-France). Subject to the Hoguet Law (Loi n° 70-9 du 2 janvier 1970) regulating real estate transactions.")}
+                {t("sections.credentials.france", "France: the real estate commercial agent acts in the name and on behalf of the Principal, registered with the Versailles Trade and Companies Register (RCS) under no. 993 827 245, holder of the professional card “Transactions sur immeubles et fonds de commerce” issued by the Paris Île-de-France Chamber of Commerce and Industry under no. CPI78012026000000007, under a contract governed by Articles L. 134 et seq. of the French Commercial Code relating to commercial agents.")}
               </p>
               <p className="leading-relaxed mb-4">
                 {t("sections.credentials.insurance", "Professional Indemnity Insurance: Covered by a comprehensive professional liability insurance policy with Allianz IARD, protecting our clients against professional errors, omissions, and negligence up to €1,500,000 per claim.")}

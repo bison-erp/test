@@ -1,6 +1,6 @@
 # Acropolis Real Estate — acropolis-real-estate.com
 
-Site React/Vite (FR/EN) pré-rendu en HTML statique, servi par un Worker Cloudflare
+Site React/Vite (EN/FR/中文) pré-rendu en HTML statique, servi par un Worker Cloudflare
 avec assets statiques. Source d'origine : export Manus, désormais maintenu ici.
 
 ## Structure
@@ -14,6 +14,18 @@ avec assets statiques. Source d'origine : export Manus, désormais maintenu ici.
 | `media/` | Images (`manus-storage/`) et polices locales |
 | `worker/` | Worker Cloudflare : `/api/contact` (envoi via Resend) ; tout le reste = fichiers statiques |
 | `docs/` | Plan SEO, profil de Nicolas Milonas, documents originaux du client |
+
+## Langues
+
+Trois langues : anglais (`/`), français (`/fr/...`) et chinois simplifié (`/zh/...`).
+- Chaque page et chaque article existe en `.en.md`, `.fr.md` et `.zh.md` ; le build échoue s'il en manque un.
+- Textes d'interface : anglais dans les composants, français dans `client/src/translations/<Page>.json`,
+  chinois dans `client/src/translations/zh/<Page>.json`. Le prérendu échoue si une clé chinoise manque.
+- `hreflang` (en, fr, zh-Hans, x-default) dans chaque page et dans le sitemap.
+- Le Worker redirige vers `/zh` les visiteurs dont le navigateur est en chinois (ou qui naviguent
+  depuis la Chine, Hong Kong, Macao ou Taïwan sans préférer le français ou l'anglais). Les robots
+  ne sont jamais redirigés, et un choix de langue explicite (cookie `lang`) est toujours respecté.
+- Traduction chinoise : `docs/brief-chinois.md` (glossaire, mots-clés).
 
 ## Contenu et SEO
 
