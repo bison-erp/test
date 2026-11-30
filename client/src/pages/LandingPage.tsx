@@ -1,3 +1,4 @@
+import { tr, FAQ_TITLE } from "@/content/paths";
 import { ArrowRight, Phone } from "lucide-react";
 import Layout from "@/components/Layout";
 import SEOHead from "@/components/SEOHead";
@@ -12,7 +13,6 @@ import { useLanguage } from "../contexts/LanguageContext";
 /** Long-form SEO page rendered from content/pages/<key>.<lang>.md */
 export default function LandingPage({ pageKey }: { pageKey: PageKey }) {
   const { language } = useLanguage();
-  const fr = language === "fr";
   const { data, body } = getPage(pageKey, language);
   const related = (data.related ?? "").split(",").map((s) => s.trim()).filter(Boolean);
   const posts = getPosts(language).filter((p) => p.data.pillar === pageKey);
@@ -43,25 +43,27 @@ export default function LandingPage({ pageKey }: { pageKey: PageKey }) {
       <section className="py-16 md:py-20">
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           <article className="lg:col-span-8 min-w-0">
-            <Markdown source={body} faqTitle={fr ? "Questions fréquentes" : "Frequently asked questions"} />
+            <Markdown source={body} faqTitle={tr(language, FAQ_TITLE)} />
           </article>
 
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-28 self-start">
             <div className="border border-primary/20 bg-primary/5 p-8 space-y-4">
               <h2 className="font-serif-classic text-xl tracking-wide text-primary">
-                {fr ? "Consultation privée" : "Private consultation"}
+                {tr(language, { en: "Private consultation", fr: "Consultation privée", zh: "私人咨询" })}
               </h2>
               <p className="font-sans-modern text-sm text-muted-foreground leading-relaxed">
-                {fr
-                  ? "Décrivez votre recherche : nous vous répondons sous 24 h ouvrées, en toute confidentialité."
-                  : "Tell us what you are looking for: we reply within one business day, in strict confidence."}
+                {tr(language, {
+                  en: "Tell us what you are looking for: we reply within one business day, in strict confidence.",
+                  fr: "Décrivez votre recherche : nous vous répondons sous 24 h ouvrées, en toute confidentialité.",
+                  zh: "请告诉我们您的需求：我们将在一个工作日内回复，并严格保密。",
+                })}
               </p>
               <Link href="/contact-newsletter" className="inline-flex items-center gap-2 font-sans-modern text-xs tracking-widest uppercase text-primary font-semibold hover:text-accent">
-                {fr ? "Nous contacter" : "Contact us"} <ArrowRight className="h-4 w-4" />
+                {tr(language, { en: "Contact us", fr: "Nous contacter", zh: "联系我们" })} <ArrowRight className="h-4 w-4" />
               </Link>
               <a
                 href={`tel:${AGENCY_PHONE.replace(/\s+/g, "")}`}
-                title={fr ? "Appeler Acropolis Real Estate" : "Call Acropolis Real Estate"}
+                title={tr(language, { en: "Call Acropolis Real Estate", fr: "Appeler Acropolis Real Estate", zh: "致电 Acropolis Real Estate" })}
                 className="flex items-center gap-2 font-sans-modern text-sm text-foreground/80 hover:text-primary"
               >
                 <Phone className="h-4 w-4 text-accent" /> {AGENCY_PHONE}
@@ -69,8 +71,8 @@ export default function LandingPage({ pageKey }: { pageKey: PageKey }) {
             </div>
 
             {related.length > 0 && (
-              <nav className="border border-border p-8 space-y-4" aria-label={fr ? "Pages associées" : "Related pages"}>
-                <h2 className="font-serif-classic text-lg tracking-wide text-foreground">{fr ? "À découvrir aussi" : "Explore further"}</h2>
+              <nav className="border border-border p-8 space-y-4" aria-label={tr(language, { en: "Related pages", fr: "Pages associées", zh: "相关页面" })}>
+                <h2 className="font-serif-classic text-lg tracking-wide text-foreground">{tr(language, { en: "Explore further", fr: "À découvrir aussi", zh: "延伸阅读" })}</h2>
                 <ul className="space-y-3">
                   {related.map((href) => {
                     const localized = localizePath(href, language);
@@ -87,8 +89,8 @@ export default function LandingPage({ pageKey }: { pageKey: PageKey }) {
             )}
 
             {posts.length > 0 && (
-              <nav className="border border-border p-8 space-y-4" aria-label={fr ? "Articles du blog" : "Blog articles"}>
-                <h2 className="font-serif-classic text-lg tracking-wide text-foreground">{fr ? "Nos guides" : "Our guides"}</h2>
+              <nav className="border border-border p-8 space-y-4" aria-label={tr(language, { en: "Blog articles", fr: "Articles du blog", zh: "博客文章" })}>
+                <h2 className="font-serif-classic text-lg tracking-wide text-foreground">{tr(language, { en: "Our guides", fr: "Nos guides", zh: "投资指南" })}</h2>
                 <ul className="space-y-3">
                   {posts.map((post) => (
                     <li key={post.id}>

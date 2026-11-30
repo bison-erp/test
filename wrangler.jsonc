@@ -10,7 +10,8 @@
     "directory": "./dist/public",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    // The Worker runs first for pages (language redirect) and the API; static files skip it.
+    "run_worker_first": ["/*", "!/zh", "!/zh/*", "!/assets/*", "!/fonts/*", "!/manus-storage/*", "!/blog-images/*", "!/*.xml", "!/*.txt", "!/*.ico", "!/*.png", "!/*.webmanifest"]
   },
   "vars": {
     "CONTACT_FROM": "Acropolis Real Estate <contact888@acropolis-real-estate.com>"

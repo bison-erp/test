@@ -1,3 +1,4 @@
+import { tr } from "@/content/paths";
 import Layout from "@/components/Layout";
 import { getPage } from "@/content/registry";
 import { SITE_URL } from "@shared/const";
@@ -61,25 +62,25 @@ export default function PrivacyPolicy() {
           </section>
 
           <section className="mb-8">
-            <h2 className="font-serif text-2xl text-[#0A1118] mb-4">4. Data Security</h2>
+            <h2 className="font-serif text-2xl text-[#0A1118] mb-4">{t("sections.security.title", "4. Data Security")}</h2>
             <p className="leading-relaxed mb-4">
-              We have put in place appropriate security measures to prevent your personal data from being accidentally lost, used or accessed in an unauthorized way, altered or disclosed. In addition, we limit access to your personal data to those employees, agents, contractors and other third parties who have a business need to know.
+              {t("sections.security.p1", "We have put in place appropriate security measures to prevent your personal data from being accidentally lost, used or accessed in an unauthorized way, altered or disclosed. In addition, we limit access to your personal data to those employees, agents, contractors and other third parties who have a business need to know.")}
             </p>
           </section>
 
           <section className="mb-8">
-            <h2 className="font-serif text-2xl text-[#0A1118] mb-4">5. Your Legal Rights</h2>
+            <h2 className="font-serif text-2xl text-[#0A1118] mb-4">{t("sections.rights.title", "5. Your Legal Rights")}</h2>
             <p className="leading-relaxed mb-4">
-              Under certain circumstances, you have rights under data protection laws in relation to your personal data, including the right to:
+              {t("sections.rights.p1", "Under certain circumstances, you have rights under data protection laws in relation to your personal data, including the right to:")}
             </p>
             <ul className="list-disc pl-6 mb-4 space-y-2">
-              <li>Request access to your personal data.</li>
-              <li>Request correction of your personal data.</li>
-              <li>Request erasure of your personal data.</li>
-              <li>Object to processing of your personal data.</li>
-              <li>Request restriction of processing your personal data.</li>
-              <li>Request transfer of your personal data.</li>
-              <li>Withdraw consent at any time.</li>
+              <li>{t("sections.rights.item1", "Request access to your personal data.")}</li>
+              <li>{t("sections.rights.item2", "Request correction of your personal data.")}</li>
+              <li>{t("sections.rights.item3", "Request erasure of your personal data.")}</li>
+              <li>{t("sections.rights.item4", "Object to processing of your personal data.")}</li>
+              <li>{t("sections.rights.item5", "Request restriction of processing your personal data.")}</li>
+              <li>{t("sections.rights.item6", "Request transfer of your personal data.")}</li>
+              <li>{t("sections.rights.item7", "Withdraw consent at any time.")}</li>
             </ul>
           </section>
 
@@ -89,9 +90,9 @@ export default function PrivacyPolicy() {
               {t("sections.contact.p1", "If you have any questions about this privacy policy or our privacy practices, please contact us at:")}
             </p>
             <p className="leading-relaxed font-semibold">
-	            Email: <img src="/manus-storage/pasted_file_Hs1mMd_image_2cd2c6f6.png" alt={language === "fr" ? "Adresse e-mail de contact confidentiel" : "Confidential contact email address"} className="inline-block h-6 sm:h-7 align-middle" /><br />
-            Paris Address: 231, Rue Saint Honoré, 75001 – Paris (By Appointment Only)<br />
-            Luxembourg Address: 54, rue Charles Darwin, L-1433 – Luxembourg (By Appointment Only)
+            {t("sections.contact.emailLabel", "Email")}: <img src="/manus-storage/pasted_file_Hs1mMd_image_2cd2c6f6.png" alt={tr(language, { en: "Confidential contact email address", fr: "Adresse e-mail de contact confidentiel", zh: "保密联系邮箱地址" })} className="inline-block h-6 sm:h-7 align-middle" /><br />
+            {t("sections.contact.parisLabel", "Paris Address")}: 231, Rue Saint Honoré, 75001 – Paris ({t("sections.contact.byAppointment", "By Appointment Only")})<br />
+            {t("sections.contact.luxLabel", "Luxembourg Address")}: 54, rue Charles Darwin, L-1433 – Luxembourg ({t("sections.contact.byAppointment", "By Appointment Only")})
             </p>
           </section>
         </div>

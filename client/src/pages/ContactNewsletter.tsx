@@ -214,7 +214,7 @@ export default function ContactNewsletter() {
                     type="text"
                     tabIndex={-1}
                     autoComplete="off"
-                    placeholder="Your website"
+                    placeholder={t("form.placeholders.website", "Your website")}
                     {...register("website_honeypot")}
                   />
                 </div>
@@ -302,11 +302,11 @@ export default function ContactNewsletter() {
                 {/* Message */}
                 <div className="space-y-2">
                   <label className="font-sans-modern text-xs tracking-widest uppercase text-foreground/80 font-bold">
-                    Investment Parameters & Message
+                    {t("form.labels.message", "Investment Parameters & Message")}
                   </label>
                   <Textarea
                     {...register("message")}
-                    placeholder="Please describe your ideal property type, budget, and timing..."
+                    placeholder={t("form.placeholders.message", "Please describe your ideal property type, budget, and timing...")}
                     rows={5}
                     className="bg-background border-border focus:border-primary focus:ring-1 focus:ring-primary rounded-none font-sans-modern text-sm resize-none text-foreground font-semibold"
                   />
@@ -322,10 +322,10 @@ export default function ContactNewsletter() {
                   className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-sans-modern text-xs tracking-widest uppercase py-6 rounded-none transition-all duration-300 shadow-sm"
                 >
                   {isSubmitting ? (
-                    "Transmitting Securely..."
+                    t("form.buttons.submitting", "Transmitting Securely...")
                   ) : (
                     <span className="inline-flex items-center">
-                      Transmit Inquiry <Send className="ml-2 h-4 w-4" />
+                      {t("form.buttons.submit", "Transmit Inquiry")} <Send className="ml-2 h-4 w-4" />
                     </span>
                   )}
                 </Button>

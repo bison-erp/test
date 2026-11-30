@@ -1,3 +1,4 @@
+import { tr } from "@/content/paths";
 import Layout from "@/components/Layout";
 import { getPage } from "@/content/registry";
 import { SITE_URL } from "@shared/const";
@@ -36,7 +37,7 @@ export default function LegalNotice() {
               <strong>{t("sections.presentation.owner", "Owner: Nicolas MILONAS, agent commercial immobilier (Acropolis Real Estate). Registre Spécial des Agents Commerciaux (RSAC), Code APE : 4619B, SIRET : 44073282400030, SIRENE : 440 732 824.")}</strong><br />
               <strong>{t("sections.presentation.parisOffice", "Paris Registered Office")}:</strong> {t("sections.presentation.parisOfficeValue", "231, Rue Saint Honoré, 75001 – Paris (By Appointment Only)")}<br />
               <strong>{t("sections.presentation.luxOffice", "Luxembourg Office")}:</strong> {t("sections.presentation.luxOfficeValue", "54, rue Charles Darwin, L-1433 – Luxembourg (By Appointment Only)")}<br />
-              <strong>{t("sections.presentation.contact", "Contact")}:</strong> <img src="/manus-storage/pasted_file_Hs1mMd_image_2cd2c6f6.png" alt={language === "fr" ? "Adresse e-mail de contact confidentiel" : "Confidential contact email address"} className="inline-block h-6 sm:h-7 align-middle" /> | +33 7 68 39 96 13
+              <strong>{t("sections.presentation.contact", "Contact")}:</strong> <img src="/manus-storage/pasted_file_Hs1mMd_image_2cd2c6f6.png" alt={tr(language, { en: "Confidential contact email address", fr: "Adresse e-mail de contact confidentiel", zh: "保密联系邮箱地址" })} className="inline-block h-6 sm:h-7 align-middle" /> | +33 7 68 39 96 13
             </p>
             <p className="text-xs text-[#6B7280] italic leading-relaxed mt-2">
               {t("sections.presentation.cpi", "France: Licensed under CPI No. 7501 2026 000 000 123 issued by the Chamber of Commerce and Industry (CCI Paris Île-de-France). Subject to the Hoguet Law (Loi n° 70-9 du 2 janvier 1970) regulating real estate transactions.")}
@@ -47,7 +48,7 @@ export default function LegalNotice() {
             <h2 className="font-serif text-2xl text-[#0A1118] mb-4">{t("sections.hosting.title", "2. Website Hosting")}</h2>
             <p className="leading-relaxed mb-4">
               <strong>{t("sections.hosting.host", "Host")}:</strong> Novatis Agency SAS<br />
-              <strong>{t("sections.hosting.registeredOffice", "Registered Office")}:</strong> Paris, France<br />
+              <strong>{t("sections.hosting.registeredOffice", "Registered Office")}:</strong> {t("sections.hosting.registeredOfficeValue", "Paris, France")}<br />
               <strong>{t("sections.hosting.website", "Website")}:</strong> <a href="https://novatis.agency" title="Novatis Agency" target="_blank" rel="noopener noreferrer" className="text-[#005CB8] hover:underline">https://novatis.agency</a>
             </p>
           </section>
@@ -73,12 +74,12 @@ export default function LegalNotice() {
           </section>
 
           <section className="mb-8">
-            <h2 className="font-serif text-2xl text-[#0A1118] mb-4">5. Professional Regulations</h2>
+            <h2 className="font-serif text-2xl text-[#0A1118] mb-4">{t("sections.regulations.title", "5. Professional Regulations")}</h2>
             <p className="leading-relaxed mb-4">
-              Acropolis Real Estate is a registered real estate broker subject to professional regulations in France.
+              {t("sections.regulations.p1", "Acropolis Real Estate is a registered real estate broker subject to professional regulations in France.")}
             </p>
             <p className="leading-relaxed">
-              <strong>Professional Card:</strong> CPI No. 7501 2026 000 000 123 issued by the Chamber of Commerce and Industry (CCI Paris Île-de-France). Subject to the Hoguet Law (Loi n° 70-9 du 2 janvier 1970) regulating real estate transactions.
+              <strong>{t("sections.regulations.cardLabel", "Professional Card")}:</strong> CPI No. 7501 2026 000 000 123 {t("sections.regulations.cardDetails", "issued by the Chamber of Commerce and Industry (CCI Paris Île-de-France). Subject to the Hoguet Law (Loi n° 70-9 du 2 janvier 1970) regulating real estate transactions.")}
             </p>
           </section>
         </div>

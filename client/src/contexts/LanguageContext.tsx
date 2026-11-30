@@ -1,7 +1,8 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { alternatePath } from "@/content/registry";
+import { LANG_TAG, langOfPath, type Lang } from "@/content/paths";
 
-export type Language = "en" | "fr";
+export type Language = Lang;
 
 interface LanguageContextType {
   language: Language;
@@ -15,100 +16,57 @@ interface LanguageProviderProps {
   initialPath?: string;
 }
 
+/** Remembers an explicit language choice so the Worker stops auto-redirecting. */
+export const LANG_COOKIE = "lang";
+
 export function LanguageProvider({ children, initialPath }: LanguageProviderProps) {
-  // Détecter la langue initiale à partir du chemin d'URL (ex: /fr/about -> fr)
-  const getInitialLanguage = (): Language => {
-    if (initialPath) return initialPath === "/fr" || initialPath.startsWith("/fr/") ? "fr" : "en";
-    if (typeof window !== "undefined") {
-      const pathname = window.location.pathname;
-      if (pathname === "/fr" || pathname.startsWith("/fr/")) {
-        return "fr";
-      }
-      
-      // Détection secondaire par paramètre d'URL (?lang=fr)
-      const params = new URLSearchParams(window.location.search);
-      const urlLang = params.get("lang");
-      if (urlLang === "en" || urlLang === "fr") {
-        return urlLang as Language;
-      }
-    }
-
-    // Détection tertiaire par localStorage
-    const stored = typeof window !== "undefined" ? localStorage.getItem("language") : null;
-    if (stored === "en" || stored === "fr") {
-      return stored as Language;
-    }
-    
-    // Détection par langue du navigateur
-    if (typeof navigator !== "undefined") {
-      const browserLang = navigator.language.split("-")[0];
-      if (browserLang === "fr") {
-        return "fr";
-      }
-    }
-    return "en";
-  };
-
-  const [language, setLanguageState] = useState<Language>(getInitialLanguage);
+  // The URL prefix (/fr, /zh) is the single source of truth for the language.
+  const [language, setLanguageState] = useState<Language>(() =>
+    langOfPath(initialPath ?? (typeof window !== "undefined" ? window.location.pathname : "/"))
+  );
 
   const setLanguage = (lang: Language) => {
     if (typeof window === "undefined") return;
-
+    document.cookie = `${LANG_COOKIE}=${lang}; path=/; max-age=31536000; samesite=lax`;
     setLanguageState(lang);
-    localStorage.setItem("language", lang);
-    document.documentElement.lang = lang;
+    document.documentElement.lang = LANG_TAG[lang];
 
-    // Aller vers la même page dans l'autre langue (les slugs du blog diffèrent entre FR et EN)
+    // Same page in the chosen language (blog slugs differ between languages).
     const pathname = window.location.pathname;
     const newPathname = alternatePath(pathname, lang);
-
     if (newPathname !== pathname) {
       window.history.pushState({}, "", window.location.origin + newPathname + window.location.search);
-      // Déclencher un événement popstate pour forcer Wouter et les autres composants à se mettre à jour
-      const popStateEvent = new PopStateEvent("popstate");
-      window.dispatchEvent(popStateEvent);
+      window.dispatchEvent(new PopStateEvent("popstate"));
     }
   };
 
   useEffect(() => {
-    document.documentElement.lang = language;
+    document.documentElement.lang = LANG_TAG[language];
   }, [language]);
 
-  // Écouter les changements d'URL pour synchroniser l'état de la langue si l'utilisateur navigue manuellement ou clique sur Précédent/Suivant
+  // Keep the language in sync with the URL (links, back/forward buttons).
   useEffect(() => {
     const handleUrlChange = () => {
-      const pathname = window.location.pathname;
-      const currentLang = (pathname.startsWith("/fr") || pathname === "/fr") ? "fr" : "en";
-      if (currentLang !== language) {
-        setLanguageState(currentLang);
-      }
+      const current = langOfPath(window.location.pathname);
+      if (current !== language) setLanguageState(current);
     };
-
     window.addEventListener("popstate", handleUrlChange);
-    // Intercepter également les pushState
     const originalPushState = window.history.pushState;
-    window.history.pushState = function(...args) {
+    window.history.pushState = function (...args) {
       originalPushState.apply(this, args);
       handleUrlChange();
     };
-
     return () => {
       window.removeEventListener("popstate", handleUrlChange);
       window.history.pushState = originalPushState;
     };
   }, [language]);
 
-  return (
-    <LanguageContext.Provider value={{ language, setLanguage }}>
-      {children}
-    </LanguageContext.Provider>
-  );
+  return <LanguageContext.Provider value={{ language, setLanguage }}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage() {
   const context = useContext(LanguageContext);
-  if (!context) {
-    throw new Error("useLanguage must be used within a LanguageProvider");
-  }
+  if (!context) throw new Error("useLanguage must be used within a LanguageProvider");
   return context;
 }

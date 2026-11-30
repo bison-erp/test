@@ -1,20 +1,26 @@
 import { useLanguage } from "../contexts/LanguageContext";
+import { reportMissing } from "../i18nMissing";
 
-// Les traductions sont chargées au build : le français est présent dès le premier rendu.
+// Translations are bundled at build time so every language is present on first render.
+// English lives in the components (fallbacks), French in translations/<Page>.json,
+// Chinese in translations/zh/<Page>.json.
 const translationModules = import.meta.glob<{ default: Record<string, any> }>(
-  "../translations/*.json",
+  ["../translations/*.json", "../translations/zh/*.json"],
   { eager: true }
 );
 
 export function useTranslation(pageName: string) {
   const { language } = useLanguage();
-  const translations = translationModules[`../translations/${pageName}.json`]?.default ?? null;
+  const file = language === "zh" ? `../translations/zh/${pageName}.json` : `../translations/${pageName}.json`;
+  const translations = translationModules[file]?.default ?? null;
   const t = (path: string, fallback: string = ""): string => {
-    if (language === "en" || !translations) return fallback;
-    const entries = translations[language] ?? translations;
+    if (language === "en") return fallback;
+    const entries = translations?.[language] ?? translations ?? {};
     if (Object.prototype.hasOwnProperty.call(entries, path)) return entries[path];
     const value = path.split(".").reduce<any>((item, key) => item?.[key], entries);
-    return typeof value === "string" ? value : fallback;
+    if (typeof value === "string") return value;
+    reportMissing(language, pageName, path);
+    return fallback;
   };
   return { t, loading: false, translations };
 }

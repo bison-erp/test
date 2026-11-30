@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { buildHead } from "@/content/head";
+import { LANG_TAG } from "@/content/paths";
 
 /**
  * Keeps <head> in sync with the current route during client-side navigation.
@@ -21,7 +22,7 @@ export default function SEOHead() {
       return;
     }
     document.title = head.title;
-    document.documentElement.lang = head.lang;
+    document.documentElement.lang = LANG_TAG[head.lang];
 
     const add = (tag: string, attrs: Record<string, string>, text?: string) => {
       const el = document.createElement(tag);

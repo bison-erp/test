@@ -13,7 +13,8 @@ for d, _, files in os.walk(root):
             rel = os.path.relpath(os.path.join(d, f), root)[:-5]
             pages["/" if rel == "index" else "/" + rel] = open(os.path.join(d, f), encoding="utf-8").read()
 
-is_fr = lambda p: p == "/fr" or p.startswith("/fr/")
+LANG_OF = lambda p: next((l for l in ("fr", "zh") if p == "/" + l or p.startswith("/" + l + "/")), "en")
+TAG = {"en": "en", "fr": "fr", "zh": "zh-Hans"}
 problems = collections.Counter()
 titles = collections.defaultdict(list)
 
@@ -35,18 +36,33 @@ for url, s in pages.items():
             target = h.split("#")[0].split("?")[0]
             if target not in pages:
                 report("broken", url, h)
-            if "hreflang" not in attrs.lower() and is_fr(target) != is_fr(url):
+            if "hreflang" not in attrs.lower() and LANG_OF(target) != LANG_OF(url):
                 report("cross-language", url, h)
     titles[re.search(r"<title>(.*?)</title>", s).group(1)].append(url)
     canonical = re.search(r'rel="canonical" href="([^"]*)"', s).group(1)
     if canonical != SITE + url:
         report("canonical", url, canonical)
     alternates = dict(re.findall(r'hreflang="([^"]+)" href="([^"]+)"', s))
-    for lang in ("en", "fr"):
-        target = alternates[lang][len(SITE):]
-        back = dict(re.findall(r'hreflang="([^"]+)" href="([^"]+)"', pages.get(target, ""))).get("fr" if is_fr(url) else "en")
+    if set(alternates) != {"en", "fr", "zh-Hans", "x-default"}:
+        report("hreflang-set", url, sorted(alternates))
+    for tag in ("en", "fr", "zh-Hans"):
+        target = alternates.get(tag, "")[len(SITE):]
+        back = dict(re.findall(r'hreflang="([^"]+)" href="([^"]+)"', pages.get(target, ""))).get(TAG[LANG_OF(url)])
         if back != SITE + url:
-            report("hreflang", url, target)
+            report("hreflang", url, tag, target)
+    html_lang = re.search(r'<html lang="([^"]+)"', s).group(1)
+    if html_lang != TAG[LANG_OF(url)]:
+        report("html-lang", url, html_lang)
+    if LANG_OF(url) == "zh":
+        # Untranslated text: runs of 6+ Latin words in visible text or in alt/title attributes.
+        visible = re.sub(r"<script.*?</script>|<style.*?</style>", " ", body, flags=re.S)
+        texts = re.findall(r">([^<]+)<", visible) + re.findall(r'(?:alt|title|aria-label|placeholder)="([^"]+)"', visible)
+        for t in texts:
+            t = html.unescape(t)
+            run = re.search(r"[A-Za-zÀ-ÿ'’\-]+(?:[\s,;:.]+[A-Za-zÀ-ÿ'’\-]+){5,}", t)
+            if run and not re.search(r"Acropolis|Novatis|Rue Saint|rue Charles|Darwin|Médiateurs|mediationconso|SIRET|RSAC|CPI No", t):
+                report("untranslated-zh", url, run.group(0)[:90])
+                break
     if len(re.findall(r"<h1[\s>]", body)) != 1:
         report("h1", url)
     for img in re.findall(r"<img\b[^>]*>", body):

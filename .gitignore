@@ -4,3 +4,4 @@ dist/
 .manus-logs/
 .DS_Store
 .dev.vars
+worker/*.generated.json

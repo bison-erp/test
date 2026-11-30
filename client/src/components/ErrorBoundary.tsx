@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import { AlertTriangle, RotateCcw } from "lucide-react";
 import { Component, ReactNode } from "react";
+import { langOfPath, tr } from "@/content/paths";
 
 interface Props {
   children: ReactNode;
@@ -23,6 +24,8 @@ class ErrorBoundary extends Component<Props, State> {
 
   render() {
     if (this.state.hasError) {
+      // Rendered outside LanguageProvider: derive the language from the URL.
+      const language = langOfPath(typeof window !== "undefined" ? window.location.pathname : "/");
       return (
         <div className="flex items-center justify-center min-h-screen p-8 bg-background">
           <div className="flex flex-col items-center w-full max-w-2xl p-8">
@@ -31,7 +34,9 @@ class ErrorBoundary extends Component<Props, State> {
               className="text-destructive mb-6 flex-shrink-0"
             />
 
-            <h2 className="text-xl mb-4">An unexpected error occurred.</h2>
+            <h2 className="text-xl mb-4">
+              {tr(language, { en: "An unexpected error occurred.", fr: "Une erreur inattendue s'est produite.", zh: "发生了意外错误。" })}
+            </h2>
 
             <div className="p-4 w-full rounded bg-muted overflow-auto mb-6">
               <pre className="text-sm text-muted-foreground whitespace-break-spaces">
@@ -48,7 +53,7 @@ class ErrorBoundary extends Component<Props, State> {
               )}
             >
               <RotateCcw size={16} />
-              Reload Page
+              {tr(language, { en: "Reload Page", fr: "Recharger la page", zh: "重新加载页面" })}
             </button>
           </div>
         </div>

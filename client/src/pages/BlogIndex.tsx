@@ -1,3 +1,4 @@
+import { tr } from "@/content/paths";
 import Layout from "@/components/Layout";
 import SEOHead from "@/components/SEOHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -45,7 +46,7 @@ export default function BlogIndex() {
                 </h2>
                 <p className="font-sans-modern text-sm text-muted-foreground leading-relaxed flex-1">{post.data.excerpt || post.data.description}</p>
                 <Link href={post.path} className="font-sans-modern text-xs tracking-widest uppercase text-primary font-semibold hover:text-accent">
-                  {language === "fr" ? "Lire l’article" : "Read the article"}
+                  {tr(language, { en: "Read the article", fr: "Lire l’article", zh: "阅读全文" })}
                 </Link>
               </div>
             </article>

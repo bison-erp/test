@@ -1,3 +1,4 @@
+import { tr, FAQ_TITLE } from "@/content/paths";
 import Markdown from "./Markdown";
 import { getPage, type PageKey } from "@/content/registry";
 import { useLanguage } from "../contexts/LanguageContext";
@@ -10,7 +11,7 @@ export default function PageBody({ pageKey }: { pageKey: PageKey }) {
   return (
     <section className="py-20 border-t border-border/40">
       <div className="container max-w-4xl">
-        <Markdown source={body} faqTitle={language === "fr" ? "Questions fréquentes" : "Frequently asked questions"} />
+        <Markdown source={body} faqTitle={tr(language, FAQ_TITLE)} />
       </div>
     </section>
   );

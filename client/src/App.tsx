@@ -5,6 +5,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import type { PageKey } from "./content/registry";
+import { LANGS, localizePath } from "./content/paths";
 
 import Home from "./pages/Home";
 import ResidentialOffices from "./pages/ResidentialOffices";
@@ -22,7 +23,7 @@ import NotFound from "./pages/NotFound";
 
 const landing = (pageKey: PageKey) => () => <LandingPage pageKey={pageKey} />;
 
-/** English path → component. Every route also exists under /fr. */
+/** English path → component. Every route also exists under /fr and /zh. */
 const PAGES: [string, () => React.JSX.Element][] = [
   ["/", Home],
   ["/residential-offices", ResidentialOffices],
@@ -46,10 +47,9 @@ const PAGES: [string, () => React.JSX.Element][] = [
 function Router() {
   return (
     <Switch>
-      {PAGES.flatMap(([path, component]) => [
-        <Route key={path} path={path} component={component} />,
-        <Route key={`fr${path}`} path={path === "/" ? "/fr" : `/fr${path}`} component={component} />,
-      ])}
+      {PAGES.flatMap(([path, component]) =>
+        LANGS.map((lang) => <Route key={`${lang}${path}`} path={localizePath(path, lang)} component={component} />)
+      )}
       <Route component={NotFound} />
     </Switch>
   );

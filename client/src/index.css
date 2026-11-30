@@ -90,13 +90,26 @@
   }
 }
 
-/* Déclaration correcte des utilitaires de police pour Tailwind v4 */
+/* Déclaration correcte des utilitaires de police pour Tailwind v4.
+   Les polices latines n'ont pas de glyphes chinois : on enchaîne sur les polices système CJK. */
 @utility font-serif-classic {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', serif;
 }
 
 @utility font-sans-modern {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+}
+
+/* Chinois : pas d'espacement de lettres large ni de capitales, interligne plus aéré. */
+:lang(zh) body {
+  font-family: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+}
+:lang(zh) [class*="tracking-"] {
+  letter-spacing: 0.05em;
+}
+:lang(zh) p,
+:lang(zh) li {
+  line-height: 1.9;
 }
 
 @layer components {

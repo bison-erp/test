@@ -1,10 +1,31 @@
-// Pure helpers shared by the app and the Node scripts (no Vite APIs here).
+// Pure helpers shared by the app, the Worker and the Node scripts (no Vite APIs here).
+
+/** Site languages. English is the default (no prefix); others live under /<lang>. */
+export const LANGS = ["en", "fr", "zh"] as const;
+export type Lang = (typeof LANGS)[number];
+
+/** BCP 47 code used in <html lang>, hreflang and inLanguage. */
+export const LANG_TAG: Record<Lang, string> = { en: "en", fr: "fr", zh: "zh-Hans" };
+export const OG_LOCALE: Record<Lang, string> = { en: "en_GB", fr: "fr_FR", zh: "zh_CN" };
+
+/** English path → same page in `lang` ("/" → "/fr", "/about" → "/zh/about"). */
+export const localizePath = (enPath: string, lang: Lang) =>
+  lang === "en" ? enPath : enPath === "/" ? `/${lang}` : `/${lang}${enPath}`;
+
+/** Language of a URL path, from its prefix. */
+export function langOfPath(path: string): Lang {
+  const first = path.split(/[?#]/)[0].split("/")[1];
+  return (LANGS as readonly string[]).includes(first) && first !== "en" ? (first as Lang) : "en";
+}
+
+/** Pick the string of the current language: tr(lang, { en: "…", fr: "…", zh: "…" }). */
+export const tr = <T,>(lang: Lang, values: Record<Lang, T>): T => values[lang];
 
 export interface Frontmatter {
   [key: string]: string | undefined;
 }
 
-/** English path of each page; French = "/fr" + English path. */
+/** English path of each page; other languages = "/<lang>" + English path. */
 export const PAGE_PATHS = {
   home: "/",
   residentialOffices: "/residential-offices",
@@ -39,3 +60,5 @@ export function parseFrontmatter(raw: string): { data: Frontmatter; body: string
   }
   return { data, body: text.slice(match[0].length).trim() };
 }
+
+export const FAQ_TITLE: Record<Lang, string> = { en: "Frequently asked questions", fr: "Questions fréquentes", zh: "常见问题" };

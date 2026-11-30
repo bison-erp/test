@@ -1,3 +1,4 @@
+import { tr, FAQ_TITLE } from "@/content/paths";
 import { useLocation } from "wouter";
 import Layout from "@/components/Layout";
 import SEOHead from "@/components/SEOHead";
@@ -18,7 +19,6 @@ export default function BlogPost() {
   const { language } = useLanguage();
   const route = getRoute(location);
   if (!route || route.kind !== "post") return <NotFound />;
-  const fr = language === "fr";
   const { data, body } = route.doc;
   const pillarPath = data.pillar && data.pillar in PAGE_PATHS ? PAGE_PATHS[data.pillar as keyof typeof PAGE_PATHS] : undefined;
   const others = getPosts(language)
@@ -34,7 +34,7 @@ export default function BlogPost() {
           <div className="container max-w-4xl text-center space-y-5">
             <Breadcrumbs items={[{ label: "Blog", href: "/blog" }, { label: data.breadcrumb || data.h1 || "" }]} />
             <p className="font-sans-modern text-[11px] tracking-widest uppercase text-accent font-semibold">
-              {data.category} · <time dateTime={data.date}>{formatDate(data.date, language)}</time> · {readingTime(body)} min
+              {data.category} · <time dateTime={data.date}>{formatDate(data.date, language)}</time> · {readingTime(body)} {tr(language, { en: "min", fr: "min", zh: "分钟" })}
             </p>
             <h1 className="font-serif-classic text-3xl md:text-5xl tracking-wide font-light text-foreground leading-tight">{data.h1}</h1>
             {data.excerpt && <p className="font-sans-modern text-base md:text-lg text-muted-foreground font-light leading-relaxed">{data.excerpt}</p>}
@@ -49,11 +49,11 @@ export default function BlogPost() {
         </figure>
 
         <div className="container max-w-3xl py-12">
-          <Markdown source={body} faqTitle={fr ? "Questions fréquentes" : "Frequently asked questions"} />
+          <Markdown source={body} faqTitle={tr(language, FAQ_TITLE)} />
 
           {pillarPath && (
             <p className="mt-10 border border-primary/20 bg-primary/5 p-6 font-sans-modern text-sm text-foreground/80 leading-relaxed">
-              {fr ? "Pour aller plus loin : " : "Go further: "}
+              {tr(language, { en: "Go further: ", fr: "Pour aller plus loin : ", zh: "延伸阅读：" })}
               <Link href={pillarPath} className="text-primary font-semibold underline underline-offset-4 hover:text-accent">
                 {linkTitleFor(localizePath(pillarPath, language))}
               </Link>
@@ -65,13 +65,15 @@ export default function BlogPost() {
             <div className="space-y-2">
               <p className="font-serif-classic text-lg text-foreground">Nicolas Milonas</p>
               <p className="font-sans-modern text-sm text-muted-foreground leading-relaxed">
-                {fr
-                  ? "Président d’Acropolis Group depuis 1999, spécialiste de l’investissement transfrontalier et de l’accompagnement d’investisseurs privés entre l’Europe, l’Asie et le Moyen-Orient."
-                  : "President of Acropolis Group since 1999, specialising in cross-border investment and advising private investors between Europe, Asia and the Middle East."}
+                {tr(language, {
+                  en: "President of Acropolis Group since 1999, specialising in cross-border investment and advising private investors between Europe, Asia and the Middle East.",
+                  fr: "Président d’Acropolis Group depuis 1999, spécialiste de l’investissement transfrontalier et de l’accompagnement d’investisseurs privés entre l’Europe, l’Asie et le Moyen-Orient.",
+                  zh: "自1999年起担任 Acropolis Group 总裁，专注于跨境投资，长期为欧洲、亚洲和中东之间的私人投资者提供顾问服务。",
+                })}
               </p>
               <p className="font-sans-modern text-xs space-x-4">
-                <Link href="/about" className="text-primary hover:text-accent">{fr ? "En savoir plus" : "About us"}</Link>
-                <Link href={LINKEDIN_NICOLAS} title={fr ? "Profil LinkedIn de Nicolas Milonas" : "Nicolas Milonas on LinkedIn"} className="text-primary hover:text-accent">LinkedIn</Link>
+                <Link href="/about" className="text-primary hover:text-accent">{tr(language, { en: "About us", fr: "En savoir plus", zh: "关于我们" })}</Link>
+                <Link href={LINKEDIN_NICOLAS} title={tr(language, { en: "Nicolas Milonas on LinkedIn", fr: "Profil LinkedIn de Nicolas Milonas", zh: "Nicolas Milonas 的领英主页" })} className="text-primary hover:text-accent">LinkedIn</Link>
               </p>
             </div>
           </aside>
@@ -82,7 +84,7 @@ export default function BlogPost() {
         <section className="py-16 border-t border-border">
           <div className="container space-y-8">
             <h2 className="font-serif-classic text-2xl md:text-3xl tracking-wide font-light text-primary text-center">
-              {fr ? "À lire également" : "Further reading"}
+              {tr(language, { en: "Further reading", fr: "À lire également", zh: "相关文章" })}
             </h2>
             <div className="grid gap-8 md:grid-cols-3">
               {others.map((post) => (

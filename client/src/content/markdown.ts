@@ -183,5 +183,9 @@ export function extractFaq(body: string): { question: string; answer: string }[]
 
 /** Approximate reading time in minutes. */
 export function readingTime(body: string): number {
-  return Math.max(1, Math.round(plainText(body).split(/\s+/).length / 220));
+  const text = plainText(body);
+  // Chinese has no spaces: count characters (~400/min) instead of words (~220/min).
+  const cjk = (text.match(/[\u4e00-\u9fff]/g) ?? []).length;
+  if (cjk > 200) return Math.max(1, Math.round(cjk / 400));
+  return Math.max(1, Math.round(text.split(/\s+/).length / 220));
 }

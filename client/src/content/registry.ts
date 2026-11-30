@@ -2,11 +2,9 @@
 // title/description/H1 and body. Used by the app, the <head> manager and
 // the prerender script, so the HTML Google reads and the hydrated page match.
 
-import { PAGE_PATHS, parseFrontmatter, type Frontmatter } from "./paths";
-export { PAGE_PATHS, parseFrontmatter };
-export type { Frontmatter };
-
-export type Lang = "en" | "fr";
+import { LANGS, PAGE_PATHS, langOfPath, localizePath, parseFrontmatter, type Frontmatter, type Lang } from "./paths";
+export { LANGS, PAGE_PATHS, langOfPath, localizePath, parseFrontmatter };
+export type { Frontmatter, Lang };
 
 export interface ContentDoc {
   id: string;
@@ -36,7 +34,7 @@ function loadDocs(modules: Record<string, string>): ContentDoc[] {
     const dot = name.lastIndexOf(".");
     const id = name.slice(0, dot);
     const lang = name.slice(dot + 1) as Lang;
-    if (lang !== "en" && lang !== "fr") throw new Error(`Langue manquante dans ${file}`);
+    if (!LANGS.includes(lang)) throw new Error(`Langue manquante dans ${file}`);
     const { data, body } = parseFrontmatter(raw);
     return { id, lang, data, body };
   });
@@ -49,14 +47,11 @@ const postDocs = loadDocs(
   import.meta.glob<string>("./blog/*.md", { query: "?raw", import: "default", eager: true })
 );
 
-export const localizePath = (enPath: string, lang: Lang) =>
-  lang === "en" ? enPath : enPath === "/" ? "/fr" : `/fr${enPath}`;
-
 function buildRoutes(): RouteEntry[] {
   const routes: RouteEntry[] = [];
   for (const [key, enPath] of Object.entries(PAGE_PATHS)) {
-    const alternates = { en: enPath, fr: localizePath(enPath, "fr") };
-    for (const lang of ["en", "fr"] as const) {
+    const alternates = Object.fromEntries(LANGS.map((l) => [l, localizePath(enPath, l)])) as Record<Lang, string>;
+    for (const lang of LANGS) {
       const doc = pageDocs.find((d) => d.id === key && d.lang === lang);
       if (!doc) throw new Error(`Contenu manquant : content/pages/${key}.${lang}.md`);
       routes.push({ path: alternates[lang], lang, kind: key === "blog" ? "blog" : "page", key, alternates, doc });
@@ -64,13 +59,15 @@ function buildRoutes(): RouteEntry[] {
   }
   const postIds = Array.from(new Set(postDocs.map((d) => d.id)));
   for (const id of postIds) {
-    const en = postDocs.find((d) => d.id === id && d.lang === "en");
-    const fr = postDocs.find((d) => d.id === id && d.lang === "fr");
-    if (!en || !fr) throw new Error(`Article ${id} : il faut une version .en.md et .fr.md`);
-    if (!en.data.slug || !fr.data.slug) throw new Error(`Article ${id} : slug manquant`);
-    const alternates = { en: `/blog/${en.data.slug}`, fr: `/fr/blog/${fr.data.slug}` };
-    routes.push({ path: alternates.en, lang: "en", kind: "post", key: id, alternates, doc: en });
-    routes.push({ path: alternates.fr, lang: "fr", kind: "post", key: id, alternates, doc: fr });
+    const docs = {} as Record<Lang, ContentDoc>;
+    for (const lang of LANGS) {
+      const doc = postDocs.find((d) => d.id === id && d.lang === lang);
+      if (!doc) throw new Error(`Article ${id} : version .${lang}.md manquante`);
+      if (!doc.data.slug) throw new Error(`Article ${id}.${lang} : slug manquant`);
+      docs[lang] = doc;
+    }
+    const alternates = Object.fromEntries(LANGS.map((l) => [l, localizePath(`/blog/${docs[l].data.slug}`, l)])) as Record<Lang, string>;
+    for (const lang of LANGS) routes.push({ path: alternates[lang], lang, kind: "post", key: id, alternates, doc: docs[lang] });
   }
   const seen = new Set<string>();
   for (const r of routes) {
@@ -93,12 +90,7 @@ export function getRoute(path: string): RouteEntry | undefined {
   return byPath.get(normalizePath(path));
 }
 
-export function langOfPath(path: string): Lang {
-  const p = normalizePath(path);
-  return p === "/fr" || p.startsWith("/fr/") ? "fr" : "en";
-}
-
-/** Same content in the other language (falls back to the localized home). */
+/** Same content in another language (falls back to that language's home). */
 export function alternatePath(path: string, lang: Lang): string {
   const route = getRoute(path);
   if (route) return route.alternates[lang];

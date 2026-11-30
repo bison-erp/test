@@ -30,6 +30,8 @@ async function main() {
     const { default: App } = await server.ssrLoadModule("/src/App.tsx");
     const { ROUTES } = await server.ssrLoadModule("/src/content/registry.ts");
     const { buildHead, renderHeadHtml } = await server.ssrLoadModule("/src/content/head.ts");
+    const { LANGS, LANG_TAG } = await server.ssrLoadModule("/src/content/paths.ts");
+    const { missingTranslations } = await server.ssrLoadModule("/src/i18nMissing.ts");
 
     for (const route of ROUTES) {
       const body = renderToString(React.createElement(App, { ssrPath: route.path }));
@@ -38,7 +40,7 @@ async function main() {
       const head = buildHead(route.path);
       const dest = path.join(output, fileFor(route.path));
       fs.mkdirSync(path.dirname(dest), { recursive: true });
-      fs.writeFileSync(dest, inject(baseHtml, route.lang, renderHeadHtml(head), body));
+      fs.writeFileSync(dest, inject(baseHtml, LANG_TAG[route.lang], renderHeadHtml(head), body));
       console.log(`${route.lang}: ${route.path}`);
     }
 
@@ -48,25 +50,30 @@ async function main() {
       inject(baseHtml, "en", '<title>Page not found | Acropolis Real Estate</title>\n    <meta name="robots" content="noindex, follow" />', notFound)
     );
 
-    const urls = ROUTES.filter((r: any) => r.doc.data.noindex !== "true" && r.lang === "en").flatMap((r: any) => {
-      const pair = ROUTES.filter((x: any) => x.alternates.en === r.alternates.en);
-      return pair.map((x: any) => {
-        const lastmod = x.doc.data.updated || x.doc.data.date;
-        return [
-          "  <url>",
-          `    <loc>${SITE}${x.path}</loc>`,
-          ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
-          `    <xhtml:link rel="alternate" hreflang="en" href="${SITE}${r.alternates.en}" />`,
-          `    <xhtml:link rel="alternate" hreflang="fr" href="${SITE}${r.alternates.fr}" />`,
-          `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${r.alternates.en}" />`,
-          "  </url>",
-        ].join("\n");
-      });
+    // Every page in every language, each listing all its alternates (Google's recommended format).
+    const urls = ROUTES.filter((r: any) => r.doc.data.noindex !== "true").map((r: any) => {
+      const lastmod = r.doc.data.updated || r.doc.data.date;
+      return [
+        "  <url>",
+        `    <loc>${SITE}${r.path}</loc>`,
+        ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
+        ...LANGS.map((l: string) => `    <xhtml:link rel="alternate" hreflang="${LANG_TAG[l]}" href="${SITE}${r.alternates[l]}" />`),
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${r.alternates.en}" />`,
+        "  </url>",
+      ].join("\n");
     });
     fs.writeFileSync(
       path.join(output, "sitemap.xml"),
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`
     );
+    const missing = [...missingTranslations].sort() as string[];
+    const missingFr = missing.filter((m) => m.startsWith("fr "));
+    const missingZh = missing.filter((m) => m.startsWith("zh "));
+    if (missingFr.length) console.warn(`Avertissement : ${missingFr.length} textes français absents (affichés en anglais) :\n- ${missingFr.join("\n- ")}`);
+    if (missingZh.length) throw new Error(`Traductions chinoises manquantes (${missingZh.length}) :\n- ${missingZh.join("\n- ")}`);
+    // Map of every non-Chinese page to its Chinese version, bundled into the Worker for the language redirect.
+    const zhAlternates = Object.fromEntries(ROUTES.filter((r: any) => r.lang !== "zh").map((r: any) => [r.path, r.alternates.zh]));
+    fs.writeFileSync(path.join(root, "worker/zh-alternates.generated.json"), JSON.stringify(zhAlternates, null, 1) + "\n");
     console.log(`Prérendu complet : ${ROUTES.length} routes, sitemap de ${urls.length} URL.`);
   } finally {
     await server.close();

@@ -1,3 +1,4 @@
+import { tr } from "@/content/paths";
 import { ChevronRight } from "lucide-react";
 import { Link } from "./Link";
 import { useLanguage } from "../contexts/LanguageContext";
@@ -9,9 +10,9 @@ interface Crumb {
 
 export default function Breadcrumbs({ items }: { items: Crumb[] }) {
   const { language } = useLanguage();
-  const all: Crumb[] = [{ label: language === "fr" ? "Accueil" : "Home", href: language === "fr" ? "/fr" : "/" }, ...items];
+  const all: Crumb[] = [{ label: tr(language, { en: "Home", fr: "Accueil", zh: "首页" }), href: "/" }, ...items];
   return (
-    <nav aria-label={language === "fr" ? "Fil d'Ariane" : "Breadcrumb"} className="font-sans-modern text-xs text-muted-foreground">
+    <nav aria-label={tr(language, { en: "Breadcrumb", fr: "Fil d'Ariane", zh: "面包屑导航" })} className="font-sans-modern text-xs text-muted-foreground">
       <ol className="flex flex-wrap items-center justify-center gap-1.5">
         {all.map((item, i) => (
           <li key={i} className="flex items-center gap-1.5">

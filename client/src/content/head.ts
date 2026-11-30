@@ -1,6 +1,7 @@
 import { SITE_URL, AGENCY_PHONE } from "@shared/const";
 import { IMAGES } from "@shared/images";
-import { getRoute, localizePath, type Lang, type RouteEntry } from "./registry";
+import { getRoute, localizePath, LANGS, type Lang, type RouteEntry } from "./registry";
+import { LANG_TAG, OG_LOCALE } from "./paths";
 import { extractFaq } from "./markdown";
 
 export const SITE_NAME = "Acropolis Real Estate";
@@ -22,6 +23,7 @@ const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${pa
 const UI = {
   en: { home: "Home", blog: "Blog" },
   fr: { home: "Accueil", blog: "Blog" },
+  zh: { home: "首页", blog: "博客" },
 };
 
 function organization(lang: Lang) {
@@ -52,7 +54,7 @@ function organization(lang: Lang) {
     ],
     areaServed: ["Paris", "Côte d'Azur", "Luxembourg", "Greece"].map((name) => ({ "@type": "Place", name })),
     founder: { "@id": `${SITE_URL}/#nicolas-milonas` },
-    knowsLanguage: ["fr", "en"],
+    knowsLanguage: ["fr", "en", "zh"],
   };
 }
 
@@ -99,7 +101,7 @@ export function buildHead(path: string): HeadData | null {
     url: canonical,
     name: title,
     description,
-    inLanguage: lang,
+    inLanguage: LANG_TAG[lang],
     isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL },
     primaryImageOfPage: image,
   };
@@ -135,8 +137,7 @@ export function buildHead(path: string): HeadData | null {
     "og:description": description,
     "og:url": canonical,
     "og:image": image,
-    "og:locale": lang === "fr" ? "fr_FR" : "en_GB",
-    "og:locale:alternate": lang === "fr" ? "en_GB" : "fr_FR",
+    "og:locale": OG_LOCALE[lang],
     "twitter:card": "summary_large_image",
   };
   if (route.kind === "post" && data.date) og["article:published_time"] = data.date;
@@ -148,8 +149,7 @@ export function buildHead(path: string): HeadData | null {
     canonical,
     robots: data.noindex === "true" ? "noindex, follow" : "index, follow, max-image-preview:large",
     alternates: [
-      { hreflang: "en", href: abs(route.alternates.en) },
-      { hreflang: "fr", href: abs(route.alternates.fr) },
+      ...LANGS.map((l) => ({ hreflang: LANG_TAG[l], href: abs(route.alternates[l]) })),
       { hreflang: "x-default", href: abs(route.alternates.en) },
     ],
     og,

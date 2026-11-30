@@ -33,7 +33,8 @@
       "phone": "ex. +33 6 12 34 56 78",
       "email": "ex. jean.dupont@exemple.com",
       "confirmEmail": "ex. jean.dupont@exemple.com",
-      "message": "Veuillez décrire votre type de bien idéal, votre budget et vos délais..."
+      "message": "Veuillez décrire votre type de bien idéal, votre budget et vos délais...",
+      "website": "Votre site web"
     },
     "locations": {
       "paris": "Paris & Île-de-France",

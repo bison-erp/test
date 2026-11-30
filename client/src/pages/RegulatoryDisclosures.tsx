@@ -1,3 +1,4 @@
+import { tr } from "@/content/paths";
 import { getPage } from "@/content/registry";
 import { SITE_URL } from "@shared/const";
 import React from "react";
@@ -79,7 +80,7 @@ export default function RegulatoryDisclosures() {
                 {t("sections.mediation.p1", "We are committed to delivering the highest standard of professional conduct. In the event of a dispute that cannot be resolved directly with our client relations team, consumers have the right to access an independent mediator:")}
               </p>
               <p className="leading-relaxed mb-4">
-                <strong>{t("sections.mediation.service", "Mediation Service")}:</strong> Association des Médiateurs Européens (AME), located at 11 Place Dauphine, 75001 Paris, France. Website: <a href="https://www.mediationconso-ame.com" title="Association des Médiateurs Européens (AME)" target="_blank" rel="noopener noreferrer" className="text-[#005CB8] hover:underline">www.mediationconso-ame.com</a>.
+                <strong>{t("sections.mediation.service", "Mediation Service")}:</strong> Association des Médiateurs Européens (AME), {t("sections.mediation.locatedAt", "located at")} 11 Place Dauphine, 75001 Paris, {t("sections.mediation.country", "France")}. {t("sections.mediation.websiteLabel", "Website")}: <a href="https://www.mediationconso-ame.com" title="Association des Médiateurs Européens (AME)" target="_blank" rel="noopener noreferrer" className="text-[#005CB8] hover:underline">www.mediationconso-ame.com</a>.
               </p>
             </section>
 
@@ -89,9 +90,9 @@ export default function RegulatoryDisclosures() {
                 {t("sections.contact.p1", "For regulatory inquiries, compliance audits, or data verification requests, please contact our compliance department:")}
               </p>
               <p className="leading-relaxed font-semibold">
-                Email: <img src="/manus-storage/pasted_file_Hs1mMd_image_2cd2c6f6.png" alt={language === "fr" ? "Adresse e-mail de contact confidentiel" : "Confidential contact email address"} className="inline-block h-6 sm:h-7 align-middle" /><br />
-                Paris Compliance Office: 231, Rue Saint Honoré, 75001 – Paris (By Appointment Only)<br />
-                Luxembourg Compliance Office: 54, rue Charles Darwin, L-1433 – Luxembourg (By Appointment Only)
+                {t("sections.contact.emailLabel", "Email")}: <img src="/manus-storage/pasted_file_Hs1mMd_image_2cd2c6f6.png" alt={tr(language, { en: "Confidential contact email address", fr: "Adresse e-mail de contact confidentiel", zh: "保密联系邮箱地址" })} className="inline-block h-6 sm:h-7 align-middle" /><br />
+                {t("sections.contact.parisLabel", "Paris Compliance Office")}: 231, Rue Saint Honoré, 75001 – Paris ({t("sections.contact.byAppointment", "By Appointment Only")})<br />
+                {t("sections.contact.luxLabel", "Luxembourg Compliance Office")}: 54, rue Charles Darwin, L-1433 – Luxembourg ({t("sections.contact.byAppointment", "By Appointment Only")})
               </p>
             </section>
           </div>
