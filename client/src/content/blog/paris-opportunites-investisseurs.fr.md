@@ -127,9 +127,9 @@ L'objectif n'est pas de spéculer sur l'instabilité politique, mais d'acquérir
 
 Dans l'immobilier haut de gamme, la discipline, la sélectivité et l'accès aux bonnes opportunités comptent souvent davantage que la capacité à prévoir précisément le point de retournement d'un cycle immobilier.
 
-## Acropolis Real Estate Europe : identifier les opportunités avant le retour de la confiance
+## Acropolis Real Estate : identifier les opportunités avant le retour de la confiance
 
-Chez **Acropolis Real Estate Europe**, nous considérons que les périodes d'incertitude exigent une discipline d'investissement accrue, une connaissance approfondie du marché et une stratégie d'acquisition plus sophistiquée.
+Chez **Acropolis Real Estate**, nous considérons que les périodes d'incertitude exigent une discipline d'investissement accrue, une connaissance approfondie du marché et une stratégie d'acquisition plus sophistiquée.
 
 Notre approche, exclusivement dédiée à la défense des intérêts des acquéreurs, vise à protéger et à promouvoir les intérêts de notre clientèle internationale.
 
@@ -147,7 +147,7 @@ Les cycles politiques évoluent. Les gouvernements changent. Les marchés s'ajus
 
 Et lorsque la confiance revient, les opportunités d'acquisition les plus intéressantes ont peut-être déjà été saisies.
 
-**Acropolis Real Estate Europe**
+**Acropolis Real Estate**
 
 *Conseil indépendant exclusivement dédié aux acquéreurs immobiliers / Buyer-Side*
 

@@ -127,9 +127,9 @@ breadcrumb: 政局不确定下的法国房地产
 
 在高端房地产领域，纪律、精挑细选以及获取合适机会的渠道，往往比试图精准预测市场周期的拐点更为重要。
 
-## Acropolis Real Estate Europe：在信心回归之前发现机遇
+## Acropolis Real Estate：在信心回归之前发现机遇
 
-在 **Acropolis Real Estate Europe**，我们相信，不确定时期更需要严明的投资纪律、更深入的市场洞察以及更成熟的收购策略。
+在 **Acropolis Real Estate**，我们相信，不确定时期更需要严明的投资纪律、更深入的市场洞察以及更成熟的收购策略。
 
 我们专注于买方的顾问服务，旨在维护并增进国际买家的利益。
 
@@ -147,7 +147,7 @@ breadcrumb: 政局不确定下的法国房地产
 
 而当信心回归之时，最具吸引力的收购机会或许早已被人收入囊中。
 
-*Acropolis Real Estate Europe*
+*Acropolis Real Estate*
 
 *独立买方房地产顾问*
 

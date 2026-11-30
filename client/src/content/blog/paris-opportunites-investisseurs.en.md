@@ -127,9 +127,9 @@ The objective is not to speculate on political instability, but to acquire quali
 
 In prime real estate, discipline, selectivity and access to the right opportunities frequently matter more than attempting to predict the precise turning point of a market cycle.
 
-## Acropolis Real Estate Europe: Identifying Opportunities Before Confidence Returns
+## Acropolis Real Estate: Identifying Opportunities Before Confidence Returns
 
-At **Acropolis Real Estate Europe**, we believe that periods of uncertainty demand greater investment discipline, deeper market knowledge and a more sophisticated acquisition strategy.
+At **Acropolis Real Estate**, we believe that periods of uncertainty demand greater investment discipline, deeper market knowledge and a more sophisticated acquisition strategy.
 
 Our exclusively buyer-side advisory approach is designed to protect and advance the interests of international purchasers.
 
@@ -147,7 +147,7 @@ It may, however, create circumstances in which well-informed buyers can secure e
 
 And when confidence returns, the most compelling acquisition opportunities may already have been secured.
 
-*Acropolis Real Estate Europe*
+*Acropolis Real Estate*
 
 *Independent Buyer-Side Real Estate Advisory*
 
