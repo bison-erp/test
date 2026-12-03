@@ -20,6 +20,6 @@ export const IMAGES = {
   faubourgSaintHonore: "/manus-storage/faubourg-saint-honore_ab5c5ede.jpg",
   greeceLuxuryVilla: "/manus-storage/greece-luxury-villa_4f03bbf7.jpg",
   luxuryOfficeModern: "/manus-storage/luxury-office-modern_d05e4198.jpg",
-  avatarNicolas: "/manus-storage/nicolas-portrait_35f972ac.png"
+  avatarNicolas: "/manus-storage/nicolas-milonas-portrait.jpg"
 };
 export default IMAGES;
